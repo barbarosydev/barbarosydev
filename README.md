@@ -11,8 +11,8 @@ Senior Data Engineer at **CARIAD (Volkswagen Group)**, where I run ADAS data ing
 ### What I bring to AI teams
 
 - **Small language models, end to end:** distilled four task-specific SLMs (Qwen3 0.6B up to Gemma 4 E2B) from `36` seed examples into `1,513` verified training rows for `$7.28`. I quantized them to GGUF and shipped them on Hugging Face. The `610 MB` model beats an untuned 12B model on a locked held-out set.
-- **Evaluation before deployment:** locked held-out sets, LLM-as-judge scoring, Promptfoo eval suites, and OpenTelemetry + Arize Phoenix tracing, so every model change is measured rather than guessed.
-- **Agent infrastructure that survives production:** durable Temporal workflows, sandboxed tool execution, human-in-the-loop approvals, and fail-closed guardrails.
+- **Evaluation before deployment:** locked held-out sets, LLM-as-judge scoring, eval suites with planted mistakes, and OpenTelemetry + Arize Phoenix tracing, so every model change is measured rather than guessed.
+- **Agent infrastructure that survives production:** durable Temporal workflows, typed and validated model output, human approval for risky steps, and fail-closed guardrails.
 - **Data platforms for ML:** self-service ingestion and validation for automated-driving fleet data. I delivered production AKS platforms as Terraform and Helm IaC, including the CARIAD + Bosch **Mender OTA** platform and the **Big Loop** on-road data-collection backend. Before that I built Ultimate's GCP data platform from scratch, growing the team from 1 to 4 before its acquisition by Zendesk.
 - **Security and compliance by design:** NIST 800-53 and IT-Sec approvals, zero-trust networking, policy-as-code, PII redaction, and tamper-evident audit trails.
 
@@ -23,13 +23,12 @@ Senior Data Engineer at **CARIAD (Volkswagen Group)**, where I run ADAS data ing
 | Project | What it shows | Stack |
 | --- | --- | --- |
 | **[Nightwatch](https://github.com/barbarosydev/nightwatch-agent)**<br><sub>Big Berlin Hack · distil labs track</sub> | Offline AI on-call agent for edge machines. Distilled SLMs find the root cause in ~200 ms (`97.5%` held-out accuracy), while guardrails, a YAML policy and 2FA gate every fix and a hash-chained audit trail records it. [Demo](https://youtu.be/U0MDC8NO8RQ) · [Site](https://barbarosydev.github.io/nightwatch-agent/) | Go, Ollama, distil labs, Gemma 4 / Qwen GGUF, ClickHouse chDB, Vonage |
-| **[ai-factory](https://github.com/barbarosydev/ai-factory)** | Durable multi-agent software factory: PM, developer, tester and reviewer agents turn GitHub issues into pull requests, using sandboxed tools and eval gates | Go, Temporal, PydanticAI, Promptfoo, OpenTelemetry, Docker |
-| **[ai-factory-infra](https://github.com/barbarosydev/ai-factory-infra)** | The factory's platform as code: local Kubernetes with zero-trust NetworkPolicies, write-only secrets and 77 automated health checks | Terraform, Helm, k3d, CloudNativePG, LiteLLM, Arize Phoenix, Ollama |
-| **[ai-factory-websites](https://github.com/barbarosydev/ai-factory-websites)** | Websites the factory builds and ships autonomously, each verified by 9 Playwright + WCAG 2.1 AA gates | Playwright, axe-core, GitHub Actions |
+| **[ai-software-factory](https://github.com/barbarosydev/ai-software-factory)** | Turns a GitHub issue into a tested website pull request. Four agents on local models plan, write, edit and review; code checks their output, and a person approves every page. Runs on Kubernetes on one Mac, installed with Terraform | Python, Pydantic AI, Temporal, Terraform, k3d, LiteLLM, Ollama, Arize Phoenix |
+| **[ai-factory-websites](https://github.com/barbarosydev/ai-factory-websites)** | The factory's requests and its output: eight sites, each checked in a real browser for WCAG 2.1 AA, layout and broken links | Playwright, axe-core, GitHub Actions |
 
 ### Toolbox
 
-- **AI & LLMOps:** small language models · knowledge distillation · GGUF quantization · Ollama · LiteLLM · PydanticAI · Promptfoo · Arize Phoenix · OpenTelemetry
+- **AI & LLMOps:** small language models · knowledge distillation · GGUF quantization · Ollama · LiteLLM · Pydantic AI · Arize Phoenix · OpenTelemetry
 - **Data:** Databricks · Apache Airflow · Apache Beam / Dataflow · BigQuery · Kafka · ClickHouse · PostgreSQL
 - **Platform & security:** Azure · GCP · AWS · Kubernetes (AKS / k3d) · Terraform · Helm · Temporal · Go · Python · zero-trust · NIST 800-53
 
